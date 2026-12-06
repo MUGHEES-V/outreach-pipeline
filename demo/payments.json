@@ -1,0 +1,9 @@
+[
+  {
+    "id": "pay-1001",
+    "client_name": "Rosa Lindqvist",
+    "client_email": "rosa@tidewater-compost.example",
+    "topics": ["composting", "urban gardening", "zero waste"],
+    "bio": "She runs Tidewater Compost, a made-up company that collects kitchen scraps by bicycle."
+  }
+]

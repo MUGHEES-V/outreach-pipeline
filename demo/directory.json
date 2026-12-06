@@ -1,0 +1,11 @@
+[
+  {"id": "pod-soil", "title": "The Soil Hour", "contact_email": "hello@soilhour.example", "description": "Weekly conversations about composting, soil health and urban gardening on small plots."},
+  {"id": "pod-balcony", "title": "Balcony Growers", "contact_email": "team@balconygrowers.example", "description": "Urban gardening for people with no garden. Containers, compost and seeds."},
+  {"id": "pod-waste", "title": "Zero Waste Weekly", "contact_email": "bookings@zerowasteweekly.example", "description": "Practical zero waste living, from composting at home to repair cafes."},
+  {"id": "pod-city", "title": "City Harvest", "contact_email": "guests@cityharvest.example", "description": "Stories from urban gardening projects and community composting schemes."},
+  {"id": "pod-green", "title": "Green Small Business", "contact_email": "show@greensmallbiz.example", "description": "Founders of zero waste and gardening companies talk about what worked."},
+  {"id": "pod-roots", "title": "Roots and Shoots", "contact_email": "hi@rootsandshoots.example", "description": "A gardening show about vegetables, pruning and allotment life."},
+  {"id": "pod-noemail", "title": "Compost Corner", "contact_email": null, "description": "Everything about composting and zero waste. No public contact address."},
+  {"id": "pod-bikes", "title": "Cargo Bike Radio", "contact_email": "ride@cargobikeradio.example", "description": "Bicycle logistics and urban delivery."},
+  {"id": "pod-crypto", "title": "Chain Talk", "contact_email": "host@chaintalk.example", "description": "Markets, tokens and trading."}
+]

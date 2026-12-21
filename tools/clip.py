@@ -24,7 +24,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 COMMAND = "python -m outreach demo"
 
-COLS, ROWS = 100, 20
+COLS, ROWS = 96, 20
 TITLE = "outreach-pipeline"
 CREDIT = "Made-up campaign, no real email"
 FINAL_PROMPT = False
@@ -97,8 +97,12 @@ def mono_font(width: int) -> tuple[ImageFont.FreeTypeFont, float]:
             font = ImageFont.truetype(name, 20)
         except OSError:
             continue
-        font = ImageFont.truetype(name, 20 * room / font.getlength("M" * COLS))
-        return font, font.getlength("M")
+        size = 20 * room / font.getlength("M" * COLS)
+        font = ImageFont.truetype(name, size)
+        while font.getlength("M" * COLS) > room:  # hinting can round each character's width up
+            size -= 0.25
+            font = ImageFont.truetype(name, size)
+        return font, font.getlength("M" * COLS) / COLS
     raise SystemExit("clip: no monospace font found; add one to MONO")
 
 

@@ -2,6 +2,10 @@
 
 A podcast-outreach pipeline written as ten small Python services over one SQLite database. It can be killed at any moment and restarted without sending an email twice.
 
+![A terminal running the demo: the first run is killed after the third email, the restart sends the other two, and the campaign wraps up with no email sent twice](media/clip.gif)
+
+Drawn by `tools/clip.py` from a run of `python -m outreach demo`, shown one day at a time for reading. Long lines are wrapped at a space. The clip stops before the demo's last line, which names its temporary folder.
+
 That claim is tested directly. The test suite kills the run at each of the 12 calls that touch the outside world, once just before the call takes effect and once just after, restarts it, and checks that all 24 histories end exactly like a run that was never killed. A second test does the same with a real process death (`os._exit`).
 
 Written in December 2026. Python standard library only. It is a public rebuild of a pattern I use for automation work, with stand-in adapters. **No real email, portal or directory adapter is included, and nothing in this repo can send an email.** See [Limits](#limits).
@@ -30,6 +34,8 @@ day 0: run killed just after the third email left the building (exit code 137)
 ```
 
 After the kill, three emails had left but only two podcasts were marked as contacted. The third email went out and the process died before it could record that. The restart finds that email at the provider and sends the remaining two.
+
+To redraw the clip at the top, run `python tools/clip.py --out media/clip.gif`. It needs Pillow and ffmpeg.
 
 ## The ten services
 
@@ -96,6 +102,7 @@ outreach/fakes.py       the stand-in adapters and the kill switch used by the te
 outreach/__main__.py    init, run, reply, status, demo
 demo/                   one made-up client and a made-up podcast directory
 tests/
+tools/clip.py           draws the clip at the top of this file
 ```
 
 ## Licence

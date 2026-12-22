@@ -2,9 +2,9 @@
 
 A podcast-outreach pipeline written as ten small Python services over one SQLite database. It can be killed at any moment and restarted without sending an email twice.
 
-![A terminal running the demo: the first run is killed after the third email, the restart sends the other two, and the campaign wraps up with no email sent twice](media/clip.gif)
+![A short teaser in big type over quotes from a run of the demo: kill it mid-send, it carries on, reads the replies, chases the quiet ones, hears a no and wraps itself up, with no email sent more than once](media/clip.gif)
 
-Drawn by `tools/clip.py` from a run of `python -m outreach demo`, shown one day at a time for reading. Long lines are wrapped at a space. The clip stops before the demo's last line, which names its temporary folder.
+Drawn by `tools/clip.py` from a run of `python -m outreach demo`. The headlines are the clip's own words. Every line of output under them is quoted from the run, and the script stops if a quote is not there. It never reads the demo's last line, which names its temporary folder.
 
 That claim is tested directly. The test suite kills the run at each of the 12 calls that touch the outside world, once just before the call takes effect and once just after, restarts it, and checks that all 24 histories end exactly like a run that was never killed. A second test does the same with a real process death (`os._exit`).
 

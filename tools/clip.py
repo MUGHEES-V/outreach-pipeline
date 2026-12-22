@@ -185,7 +185,8 @@ def chip_image(look: Look, chip: Chip, m: float) -> Image.Image:
         a = chip.text.find(mark)
         while a >= 0:
             b, reach = a + len(mark), a + m * len(mark)
-            draw.rectangle((x0 + a * adv, round(h * 0.16), x0 + reach * adv - 1, round(h * 0.84)), fill=ACCENT)
+            left = x0 + a * adv
+            draw.rectangle((left, round(h * 0.16), max(left, x0 + reach * adv - 1), round(h * 0.84)), fill=ACCENT)
             for k in range(a, b):
                 if k + 0.5 <= reach:
                     draw.text((x0 + k * adv, mid), chip.text[k], font=look.mono, fill=DARK, anchor="lm")

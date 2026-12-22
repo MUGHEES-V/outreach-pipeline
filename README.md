@@ -2,7 +2,7 @@
 
 A podcast-outreach pipeline written as ten small Python services over one SQLite database. It can be killed at any moment and restarted without sending an email twice.
 
-![A short teaser in big type over quotes from a run of the demo: kill it mid-send, it carries on, reads the replies, chases the quiet ones, hears a no and wraps itself up, with no email sent more than once](media/clip.gif)
+![A short teaser in big type over quotes from a run of the demo: kill it mid-send, it carries on, reads the replies, chases the quiet ones and wraps itself up, with no email sent more than once](media/clip.gif)
 
 Drawn by `tools/clip.py` from a run of `python -m outreach demo`. The headlines are the clip's own words. Every line of output under them is quoted from the run, and the script stops if a quote is not there. It never reads the demo's last line, which names its temporary folder.
 
